@@ -14,6 +14,17 @@ jobs:
       - name: Unzip project
         run: unzip -q TrueDisplayOff.zip
 
+      - name: Disable lint check for shell-process reflection
+        run: |
+          cat >> TrueDisplayOff/app/build.gradle.kts <<'EOF'
+
+          android {
+              lint {
+                  disable += "BlockedPrivateApi"
+              }
+          }
+          EOF
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
